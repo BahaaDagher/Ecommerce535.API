@@ -15,7 +15,8 @@
       "dotnetRunMessages": true,
       "launchBrowser": true,
       "launchUrl": "scalar",
-      "applicationUrl": "https://localhost:7278;http://localhost:5189",
+      //"applicationUrl": "https://localhost:7278;http://localhost:5189",
+      "applicationUrl": "https://*:7278;http://*:5189",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }

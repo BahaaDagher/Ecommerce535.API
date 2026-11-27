@@ -1,4 +1,5 @@
 ﻿
+using Ecommerce535.API.JwtFeatures;
 using Ecommerce535.API.Repositories;
 using Ecommerce535.API.Utilities;
 using Microsoft.AspNetCore.Http;
@@ -18,13 +19,14 @@ namespace Ecommerce535.API.Areas.Identity.Controllers
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly IRepository<ApplicationUserOtp> _applicationUserOtpRepository;
         private readonly IEmailSender _emailSender;
-
-        public AuthController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, IRepository<ApplicationUserOtp> applicationUserOtpRepository, IEmailSender emailSender)
+        private readonly IJwtHandler _jwtHandler;
+        public AuthController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, IRepository<ApplicationUserOtp> applicationUserOtpRepository, IEmailSender emailSender, IJwtHandler jwtHandler)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _applicationUserOtpRepository = applicationUserOtpRepository;
             _emailSender = emailSender;
+            _jwtHandler = jwtHandler;
         }
         [HttpPost("Register")]
         public async Task<IActionResult> Register(RegisterRequest registerRequest)
@@ -100,10 +102,12 @@ namespace Ecommerce535.API.Areas.Identity.Controllers
                     Errors = errors
                 });
             }
+            var token = await _jwtHandler.GenerateAccessTokenAsync(user); 
             return Ok(new ApiResponse<object>()
             {
                 IsSuccess = true  , 
-                Message = "Login Successfully"
+                Message = "Login Successfully",
+                Data = token
             }); 
         }
         [HttpGet("ConfirmEmail")]

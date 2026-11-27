@@ -17,6 +17,8 @@ namespace Ecommerce535.Data
         public DbSet<ProductColor> ProductColors { get; set; } 
         public DbSet<ApplicationUserOtp> ApplicationUserOtps { get; set; } 
         public DbSet<Cart> Carts { get; set; } 
+        public DbSet<Order> Orders { get; set; } 
+        public DbSet<OrderItem> OrderItems { get; set; } 
         //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         //{
         //    base.OnConfiguring(optionsBuilder);
